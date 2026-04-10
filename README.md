@@ -1,70 +1,97 @@
-# Getting Started with Create React App
+🌦️ Weather Forecast App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A dynamic and responsive weather application built with React that allows users to search for any city and view real-time weather conditions along with a 4-day forecast.
 
-## Available Scripts
+⸻
 
-In the project directory, you can run:
+🚀 Features
+	•	Search weather by city name
+	•	Real-time weather data (temperature, humidity, wind, etc.)
+	•	Toggle between Celsius and Fahrenheit
+	•	4-day forecast overview
+	•	Error handling for invalid inputs or failed API calls
+	•	Loading state while fetching data
+	•	Responsive and modern UI design
 
-### `npm start`
+⸻
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+🛠️ Technologies Used
+	•	React (functional components + hooks)
+	•	JavaScript (ES6)
+	•	CSS (custom styling)
+	•	OpenWeatherMap API
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+⸻
 
-### `npm test`
+📦 Installation & Setup
+	1.	Clone the repository:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+git clone https://github.com/nateasseraf/weather_forecasting_app.git
+cd weather_forecasting_app
 
-### `npm run build`
+	2.	Install dependencies:
+    
+npm install
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+	3.	Add your OpenWeatherMap API key
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+For simplicity in this project, the API key is currently hardcoded in the App.js file.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+In a production environment, the API key should be stored securely using environment variables (a .env file) and not exposed in the source code.
 
-### `npm run eject`
+	4.	Run the app:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+npm start
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+The app will run at:
+http://localhost:3000
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+⸻
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+📁 Project Structure
 
-## Learn More
+src/
+components/
+SearchBar.js
+WeatherCard.js
+ForecastList.js
+ForecastItem.js
+App.js
+App.css
+index.js
+index.css
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+⸻
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+⚙️ How It Works
+	•	The app fetches current weather data using the OpenWeatherMap API
+	•	A second API call retrieves forecast data
+	•	Forecast data is filtered to display one entry per day
+	•	React state is used to manage:
+	•	weather data
+	•	forecast data
+	•	loading state
+	•	error handling
+	•	unit selection
 
-### Code Splitting
+⸻
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+⚠️ Challenges Faced
+	•   Environment variable issues  
+  There were challenges getting the .env file to properly load in React, which led to API key errors (401). To ensure the app functioned correctly for submission, the API key was temporarily hardcoded.
+	•	Handling forecast data
+The OpenWeather API returns data in 3-hour intervals, so filtering it to display a clean daily forecast required additional logic
+	•	UI layout issues
+The forecast initially displayed in a vertical list instead of a grid. This was resolved by properly applying CSS Grid
+	•	Weather icon consistency
+The default API icons were not visually clear, so custom emoji-based icons were implemented based on weather conditions
+	•	State management
+Managing multiple states (weather, forecast, loading, error, unit toggle) required careful organization to avoid bugs and inconsistent UI behavior
 
-### Analyzing the Bundle Size
+⸻
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+💡 Future Improvements
+	•	Add location-based weather (GPS)
+	•	Add hourly forecast view
+	•	Improve animations and transitions
+	•	Save recent searches
